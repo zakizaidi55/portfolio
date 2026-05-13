@@ -1,5 +1,6 @@
 import { useScrollAnimation, useCountUp } from '../hooks';
-import { stats } from '../data/portfolioData';
+import { stats, personalInfo } from '../data/portfolioData';
+import { useState, useEffect } from 'react';
 
 interface StatCardProps {
   number: number;
@@ -32,6 +33,145 @@ const StatCard = ({ number, label, suffix }: StatCardProps) => {
   );
 };
 
+const TerminalProfile = () => {
+  const [showCursor, setShowCursor] = useState(true);
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setShowCursor(prev => !prev);
+    }, 530);
+    return () => clearInterval(interval);
+  }, []);
+
+  const profileData = {
+    name: personalInfo.name,
+    role: personalInfo.title,
+    location: personalInfo.location.split(',')[0],
+    experience: 4,
+    stack: ["TypeScript", "React", "Node.js", "Redis", "AWS"],
+    focus: ["Backend", "Full-Stack", "System Design"],
+    status: "ready_to_build"
+  };
+
+  return (
+    <div style={{
+      backgroundColor: '#0a0f0d',
+      borderRadius: '12px',
+      overflow: 'hidden',
+      border: '1px solid #1e3a2f',
+      boxShadow: '0 20px 50px rgba(0, 0, 0, 0.4)',
+    }}>
+      {/* Terminal Header */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        padding: '12px 16px',
+        backgroundColor: '#0d1210',
+        borderBottom: '1px solid #1e3a2f',
+      }}>
+        <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#ff5f57' }} />
+        <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#febc2e' }} />
+        <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#28c840' }} />
+        <span style={{ 
+          marginLeft: '12px', 
+          color: '#64748b', 
+          fontSize: '13px',
+          fontFamily: 'monospace'
+        }}>
+          zaki@dev: ~/about
+        </span>
+      </div>
+      
+      {/* Terminal Content */}
+      <div style={{ padding: '20px', fontFamily: 'monospace', fontSize: '14px', lineHeight: 1.8 }}>
+        <div style={{ color: '#6366f1', marginBottom: '16px' }}>
+          <span style={{ color: '#6366f1' }}>zaki@dev</span>
+          <span style={{ color: '#64748b' }}>:</span>
+          <span style={{ color: '#3b82f6' }}>~</span>
+          <span style={{ color: '#64748b' }}>$ </span>
+          <span style={{ color: '#e2e8f0' }}>cat profile.json</span>
+        </div>
+        
+        <div style={{ color: '#e2e8f0' }}>
+          <div>{'{'}</div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"name"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#fbbf24' }}>"{profileData.name}"</span>
+            <span style={{ color: '#64748b' }}>,</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"role"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#fbbf24' }}>"{profileData.role}"</span>
+            <span style={{ color: '#64748b' }}>,</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"location"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#fbbf24' }}>"{profileData.location}, India"</span>
+            <span style={{ color: '#64748b' }}>,</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"experience"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#c084fc' }}>{profileData.experience}</span>
+            <span style={{ color: '#64748b' }}>,</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"stack"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#64748b' }}>[</span>
+            {profileData.stack.map((item, i) => (
+              <span key={i}>
+                <span style={{ color: '#fbbf24' }}>"{item}"</span>
+                {i < profileData.stack.length - 1 && <span style={{ color: '#64748b' }}>, </span>}
+              </span>
+            ))}
+            <span style={{ color: '#64748b' }}>],</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"focus"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#64748b' }}>[</span>
+            {profileData.focus.map((item, i) => (
+              <span key={i}>
+                <span style={{ color: '#fbbf24' }}>"{item}"</span>
+                {i < profileData.focus.length - 1 && <span style={{ color: '#64748b' }}>, </span>}
+              </span>
+            ))}
+            <span style={{ color: '#64748b' }}>],</span>
+          </div>
+          <div style={{ paddingLeft: '20px' }}>
+            <span style={{ color: '#6366f1' }}>"status"</span>
+            <span style={{ color: '#64748b' }}>: </span>
+            <span style={{ color: '#fbbf24' }}>"{profileData.status}"</span>
+          </div>
+          <div>{'}'}</div>
+        </div>
+        
+        <div style={{ color: '#6366f1', marginTop: '16px' }}>
+          <span style={{ color: '#6366f1' }}>zaki@dev</span>
+          <span style={{ color: '#64748b' }}>:</span>
+          <span style={{ color: '#3b82f6' }}>~</span>
+          <span style={{ color: '#64748b' }}>$ </span>
+          <span 
+            style={{ 
+              display: 'inline-block',
+              width: '10px', 
+              height: '18px', 
+              backgroundColor: showCursor ? '#6366f1' : 'transparent',
+              marginLeft: '2px',
+              verticalAlign: 'middle'
+            }} 
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const About = () => {
   return (
     <section id="about" style={{ paddingTop: '120px', paddingBottom: '80px' }} className="relative">
@@ -41,35 +181,44 @@ const About = () => {
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '48px', alignItems: 'start' }}>
-          <div style={{ 
-            backgroundColor: '#1e293b', 
-            padding: '32px', 
-            borderRadius: '20px', 
-            border: '1px solid #475569' 
-          }}>
-            <p style={{ marginBottom: '20px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.8' }}>
-              I'm a passionate <strong style={{ color: '#818cf8' }}>Software Engineer</strong> with expertise in building scalable 
-              full-stack applications and backend services. My journey in software development has 
-              equipped me with deep knowledge in <strong style={{ color: '#818cf8' }}>Node.js, React, TypeScript, and microservices architecture</strong>.
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'start', marginBottom: '48px' }}>
+          {/* Left side - About text */}
+          <div>
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+              I'm a <strong style={{ color: '#818cf8' }}>Software Engineer</strong> who loves building things that actually 
+              last.
             </p>
-            <p style={{ marginBottom: '20px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.8' }}>
-              I specialize in designing high-performance <strong style={{ color: '#818cf8' }}>REST APIs</strong>, implementing 
-              <strong style={{ color: '#818cf8' }}> Redis-based caching</strong>, secure authentication systems, and scalable admin platforms. 
-              My strong background in <strong style={{ color: '#818cf8' }}>performance optimization</strong> and <strong style={{ color: '#818cf8' }}>system design</strong> 
-              helps me develop reliable production-grade applications.
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+              Over the years, I've worked across <strong style={{ color: '#818cf8' }}>EdTech</strong>, <strong style={{ color: '#818cf8' }}>SaaS</strong>, and <strong style={{ color: '#818cf8' }}>Enterprise 
+              products</strong>, helping turn messy, complex ideas into clean, 
+              scalable systems. I focus on building strong foundations — 
+              thoughtful frontend experiences, reliable backends, and 
+              features that solve real problems instead of just sounding 
+              impressive.
             </p>
-            <p style={{ color: '#94a3b8', fontSize: '18px', lineHeight: '1.8' }}>
-              Currently working at <strong style={{ color: '#818cf8' }}>Kyndryl</strong> as a Senior Associate-II SDE, where I build 
-              enterprise-level internal admin dashboards and microservices-based backend systems.
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+              I care deeply about <strong style={{ color: 'white' }}>structure, security, and simplicity</strong>. Good 
+              architecture, to me, means the system still makes sense a year 
+              later — and the team enjoys working on it. I've helped 
+              modernize old systems, guided teams through change, and built 
+              platforms that grow without breaking.
+            </p>
+            <p style={{ color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+              I'm not some mythical tech genius. I'm just someone who 
+              understands how things fit together — and once I see the vision, 
+              I can build almost anything around it.
             </p>
           </div>
           
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
-            {stats.map((stat, index) => (
-              <StatCard key={index} number={stat.number} label={stat.label} suffix={stat.suffix} />
-            ))}
-          </div>
+          {/* Right side - Terminal */}
+          <TerminalProfile />
+        </div>
+        
+        {/* Stats grid */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
+          {stats.map((stat, index) => (
+            <StatCard key={index} number={stat.number} label={stat.label} suffix={stat.suffix} />
+          ))}
         </div>
       </div>
     </section>

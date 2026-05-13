@@ -16,11 +16,11 @@ const skillColors: Record<string, { color: string; bg: string }> = {
   'C/C++': { color: '#00599c', bg: '#dbeafe' },
   'Node.js': { color: '#339933', bg: '#dcfce7' },
   'Express.js': { color: '#000000', bg: '#f1f5f9' },
-  'React.js': { color: '#61dafb', bg: '#cffafe' },
+  'React.js': { color: '#61dafb', bg: '#f5ebe0' },
   'Next.js': { color: '#000000', bg: '#f1f5f9' },
   'Redux': { color: '#764abc', bg: '#ede9fe' },
   'Redis': { color: '#dc382d', bg: '#fee2e2' },
-  'Tailwind CSS': { color: '#06b6d4', bg: '#cffafe' },
+  'Tailwind CSS': { color: '#38bdf8', bg: '#e0f2fe' },
   'Jest': { color: '#c21325', bg: '#fee2e2' },
   'MongoDB': { color: '#47a248', bg: '#dcfce7' },
   'PostgreSQL': { color: '#336791', bg: '#dbeafe' },
@@ -30,16 +30,16 @@ const skillColors: Record<string, { color: string; bg: string }> = {
   'AWS EC2': { color: '#ff9900', bg: '#fef3c7' },
   'Postman': { color: '#ff6c37', bg: '#ffedd5' },
   'JIRA': { color: '#0052cc', bg: '#dbeafe' },
-  'REST API Design': { color: '#10b981', bg: '#d1fae5' },
+  'REST API Design': { color: '#6366f1', bg: '#eef2ff' },
   'Authentication & Authorization': { color: '#8b5cf6', bg: '#ede9fe' },
-  'System Design': { color: '#06b6d4', bg: '#cffafe' },
-  'Low-Level Design (LLD)': { color: '#f59e0b', bg: '#fef3c7' },
+  'System Design': { color: '#6366f1', bg: '#eef2ff' },
+  'Low-Level Design (LLD)': { color: '#8b5cf6', bg: '#ede9fe' },
   'Performance Optimization': { color: '#ef4444', bg: '#fee2e2' },
   'Agile & Scrum': { color: '#22c55e', bg: '#dcfce7' },
 };
 
 const getSkillColor = (skillName: string) => {
-  return skillColors[skillName] || { color: '#10b981', bg: '#ecfdf5' };
+  return skillColors[skillName] || { color: '#6366f1', bg: '#eef2ff' };
 };
 
 const ExecMode = () => {
@@ -60,7 +60,7 @@ const ExecMode = () => {
       {/* Header */}
       <header style={{
         backgroundColor: 'white',
-        borderBottom: '3px solid #10b981',
+        borderBottom: '3px solid #6366f1',
         padding: '16px 0',
         position: 'sticky',
         top: 0,
@@ -74,7 +74,7 @@ const ExecMode = () => {
                 key={item}
                 href={`#exec-${item.toLowerCase()}`}
                 style={{ color: '#64748b', textDecoration: 'none', fontSize: '14px', fontWeight: 500 }}
-                className="hover:text-[#10b981] transition-colors"
+                className="hover:text-[#6366f1] transition-colors"
               >
                 {item}
               </a>
@@ -132,10 +132,10 @@ const ExecMode = () => {
               
               <div style={{ display: 'flex', gap: '16px' }}>
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b', textDecoration: 'none', fontSize: '14px' }}>
-                  <i className="fab fa-linkedin" style={{ color: '#10b981' }} /> LinkedIn
+                  <i className="fab fa-linkedin" style={{ color: '#6366f1' }} /> LinkedIn
                 </a>
                 <a href={`mailto:${socialLinks.email}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b', textDecoration: 'none', fontSize: '14px' }}>
-                  <i className="fas fa-envelope" style={{ color: '#10b981' }} /> {socialLinks.email}
+                  <i className="fas fa-envelope" style={{ color: '#6366f1' }} /> {socialLinks.email}
                 </a>
               </div>
             </div>
@@ -152,14 +152,14 @@ const ExecMode = () => {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
             <span style={{ 
-              backgroundColor: '#ecfdf5', 
-              color: '#10b981', 
+              backgroundColor: '#eef2ff', 
+              color: '#6366f1', 
               padding: '4px 12px', 
               borderRadius: '6px', 
               fontSize: '12px',
               fontWeight: 600 
             }}>01</span>
-            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#10b981', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#6366f1', letterSpacing: '1px', textTransform: 'uppercase' }}>
               What I Bring to the Table
             </h2>
           </div>
@@ -174,7 +174,7 @@ const ExecMode = () => {
                 paddingBottom: '16px',
                 borderBottom: idx < whatIBring.length - 1 ? '1px solid #f1f5f9' : 'none'
               }}>
-                <span style={{ color: '#10b981', marginTop: '2px' }}>•</span>
+                <span style={{ color: '#6366f1', marginTop: '2px' }}>•</span>
                 <div>
                   <strong style={{ color: '#1e293b', fontWeight: 600 }}>{item.title}:</strong>{' '}
                   <span style={{ color: '#64748b' }}>{item.description}</span>
@@ -197,14 +197,14 @@ const ExecMode = () => {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
             <span style={{ 
-              backgroundColor: '#ecfdf5', 
-              color: '#10b981', 
+              backgroundColor: '#eef2ff', 
+              color: '#6366f1', 
               padding: '4px 12px', 
               borderRadius: '6px', 
               fontSize: '12px',
               fontWeight: 600 
             }}>02</span>
-            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#10b981', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#6366f1', letterSpacing: '1px', textTransform: 'uppercase' }}>
               Technical Expertise
             </h2>
           </div>
@@ -283,14 +283,14 @@ const ExecMode = () => {
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
             <span style={{ 
-              backgroundColor: '#ecfdf5', 
-              color: '#10b981', 
+              backgroundColor: '#eef2ff', 
+              color: '#6366f1', 
               padding: '4px 12px', 
               borderRadius: '6px', 
               fontSize: '12px',
               fontWeight: 600 
             }}>03</span>
-            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#10b981', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#6366f1', letterSpacing: '1px', textTransform: 'uppercase' }}>
               Professional Experience
             </h2>
           </div>
@@ -313,15 +313,15 @@ const ExecMode = () => {
               
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '4px' }}>
-                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: idx === 0 ? '#10b981' : '#cbd5e1', border: '2px solid', borderColor: idx === 0 ? '#10b981' : '#e2e8f0' }} />
+                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: idx === 0 ? '#6366f1' : '#cbd5e1', border: '2px solid', borderColor: idx === 0 ? '#6366f1' : '#e2e8f0' }} />
                   <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1e293b' }}>{exp.position}</h3>
                   {idx === 0 && (
-                    <span style={{ backgroundColor: '#10b981', color: 'white', padding: '2px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 600 }}>
+                    <span style={{ backgroundColor: '#6366f1', color: 'white', padding: '2px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 600 }}>
                       CURRENT
                     </span>
                   )}
                 </div>
-                <p style={{ fontSize: '14px', color: '#10b981', marginBottom: '12px', marginLeft: '22px' }}>{exp.company}</p>
+                <p style={{ fontSize: '14px', color: '#6366f1', marginBottom: '12px', marginLeft: '22px' }}>{exp.company}</p>
                 
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, marginLeft: '22px' }}>
                   {exp.description.slice(0, 4).map((item, didx) => (
@@ -334,7 +334,7 @@ const ExecMode = () => {
                       marginBottom: '8px',
                       lineHeight: 1.6
                     }}>
-                      <span style={{ color: '#10b981', marginTop: '2px' }}>•</span>
+                      <span style={{ color: '#6366f1', marginTop: '2px' }}>•</span>
                       {item}
                     </li>
                   ))}
@@ -357,14 +357,14 @@ const ExecMode = () => {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
             <span style={{ 
-              backgroundColor: '#ecfdf5', 
-              color: '#10b981', 
+              backgroundColor: '#eef2ff', 
+              color: '#6366f1', 
               padding: '4px 12px', 
               borderRadius: '6px', 
               fontSize: '12px',
               fontWeight: 600 
             }}>04</span>
-            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#10b981', letterSpacing: '1px', textTransform: 'uppercase' }}>
+            <h2 style={{ fontSize: '13px', fontWeight: 600, color: '#6366f1', letterSpacing: '1px', textTransform: 'uppercase' }}>
               Key Projects
             </h2>
           </div>
@@ -379,11 +379,11 @@ const ExecMode = () => {
                   borderRadius: '12px',
                   transition: 'all 0.3s ease'
                 }}
-                className="hover:border-[#10b981] hover:shadow-lg"
+                className="hover:border-[#6366f1] hover:shadow-lg"
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                   <span style={{ 
-                    backgroundColor: idx === 0 ? '#10b981' : '#f1f5f9', 
+                    backgroundColor: idx === 0 ? '#6366f1' : '#f1f5f9', 
                     color: idx === 0 ? 'white' : '#64748b', 
                     padding: '4px 10px', 
                     borderRadius: '4px', 

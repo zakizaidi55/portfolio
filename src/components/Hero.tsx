@@ -30,18 +30,56 @@ const Hero = () => {
           </p>
 
           {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-5 justify-center lg:justify-start animate-fade-in-delay-3" style={{ marginBottom: '32px' }}>
+          <div style={{ display: 'flex', flexDirection: 'row', gap: '16px', marginBottom: '40px' }} className="animate-fade-in-delay-3 justify-center lg:justify-start flex-wrap">
             <button 
               onClick={() => scrollTo('contact')}
-              style={{ padding: '16px 32px', fontSize: '16px', fontWeight: 600, borderRadius: '12px' }}
-              className="gradient-primary text-white shadow-[0_4px_15px_rgba(99,102,241,0.4)] hover:translate-y-[-2px] hover:shadow-[0_6px_20px_rgba(99,102,241,0.5)] transition-all"
+              style={{
+                padding: '16px 36px',
+                fontSize: '17px',
+                fontWeight: 600,
+                borderRadius: '50px',
+                backgroundColor: '#6366f1',
+                color: 'white',
+                border: 'none',
+                cursor: 'pointer',
+                boxShadow: '0 8px 30px rgba(99, 102, 241, 0.4)',
+                transition: 'all 0.3s ease'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.boxShadow = '0 12px 40px rgba(99, 102, 241, 0.5)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 8px 30px rgba(99, 102, 241, 0.4)';
+              }}
             >
               Get In Touch
             </button>
             <button 
               onClick={() => scrollTo('projects')}
-              style={{ padding: '16px 32px', fontSize: '16px', fontWeight: 600, borderRadius: '12px', borderWidth: '2px', borderStyle: 'solid', borderColor: '#818cf8', color: '#818cf8', backgroundColor: 'transparent' }}
-              className="hover:bg-[#6366f1] hover:text-white hover:border-[#6366f1] transition-all"
+              style={{
+                padding: '16px 36px',
+                fontSize: '17px',
+                fontWeight: 600,
+                borderRadius: '50px',
+                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                color: 'white',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                cursor: 'pointer',
+                transition: 'all 0.3s ease',
+                backdropFilter: 'blur(10px)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = 'translateY(-3px)';
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.4)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+              }}
             >
               View Projects
             </button>

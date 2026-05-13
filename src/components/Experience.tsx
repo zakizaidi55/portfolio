@@ -53,7 +53,7 @@ const TimelineItem = ({ experience }: TimelineItemProps) => {
               fontSize: '15px', 
               lineHeight: '1.7' 
             }}>
-              <span style={{ position: 'absolute', left: 0, color: '#10b981' }}>▹</span>
+              <span style={{ position: 'absolute', left: 0, color: '#6366f1' }}>▹</span>
               {item}
             </li>
           ))}
