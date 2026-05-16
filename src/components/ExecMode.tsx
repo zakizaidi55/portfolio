@@ -277,7 +277,7 @@ const ExecMode = () => {
         <section style={{ 
           backgroundColor: 'white', 
           borderRadius: '16px', 
-          padding: '32px',
+          padding: 'clamp(20px, 4vw, 32px)',
           marginBottom: '24px',
           border: '1px solid #e2e8f0'
         }}>
@@ -295,53 +295,133 @@ const ExecMode = () => {
             </h2>
           </div>
           
-          {experiences.map((exp, idx) => (
-            <div 
-              key={idx} 
-              style={{ 
-                display: 'flex',
-                gap: '24px',
-                paddingBottom: '24px',
-                marginBottom: '24px',
-                borderBottom: idx < experiences.length - 1 ? '1px solid #f1f5f9' : 'none'
-              }}
-            >
-              <div style={{ width: '140px', flexShrink: 0 }}>
-                <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '4px' }}>{exp.duration}</p>
-                <p style={{ fontSize: '12px', color: '#94a3b8' }}>{exp.location.split(',')[0]}</p>
-              </div>
-              
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '4px' }}>
-                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: idx === 0 ? '#6366f1' : '#cbd5e1', border: '2px solid', borderColor: idx === 0 ? '#6366f1' : '#e2e8f0' }} />
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#1e293b' }}>{exp.position}</h3>
-                  {idx === 0 && (
-                    <span style={{ backgroundColor: '#6366f1', color: 'white', padding: '2px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: 600 }}>
+          {/* Group experiences by company */}
+          {(() => {
+            // Create grouped structure
+            const grouped: { company: string; location: string; roles: typeof experiences }[] = [];
+            const seen = new Set<string>();
+            
+            experiences.forEach((exp) => {
+              if (!seen.has(exp.company)) {
+                seen.add(exp.company);
+                grouped.push({
+                  company: exp.company,
+                  location: exp.location,
+                  roles: experiences.filter(e => e.company === exp.company)
+                });
+              }
+            });
+            
+            return grouped.map((group, groupIdx) => (
+              <div 
+                key={groupIdx}
+                style={{ 
+                  marginBottom: groupIdx < grouped.length - 1 ? '28px' : '0',
+                  paddingBottom: groupIdx < grouped.length - 1 ? '28px' : '0',
+                  borderBottom: groupIdx < grouped.length - 1 ? '1px solid #e2e8f0' : 'none'
+                }}
+              >
+                {/* Company Header */}
+                <div style={{ 
+                  display: 'flex', 
+                  flexWrap: 'wrap',
+                  alignItems: 'center', 
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  marginBottom: '20px',
+                  paddingBottom: '12px',
+                  borderBottom: '1px solid #f1f5f9'
+                }}>
+                  <div>
+                    <h3 style={{ fontSize: 'clamp(16px, 3vw, 18px)', fontWeight: 700, color: '#1e293b', marginBottom: '4px' }}>
+                      {group.company}
+                    </h3>
+                    <p style={{ fontSize: '12px', color: '#94a3b8' }}>{group.location}</p>
+                  </div>
+
+                  {groupIdx === 0 && (
+                    <span style={{ backgroundColor: '#6366f1', color: 'white', padding: '4px 12px', borderRadius: '4px', fontSize: '11px', fontWeight: 600 }}>
                       CURRENT
                     </span>
                   )}
                 </div>
-                <p style={{ fontSize: '14px', color: '#6366f1', marginBottom: '12px', marginLeft: '22px' }}>{exp.company}</p>
-                
-                <ul style={{ listStyle: 'none', padding: 0, margin: 0, marginLeft: '22px' }}>
-                  {exp.description.slice(0, 4).map((item, didx) => (
-                    <li key={didx} style={{ 
-                      display: 'flex', 
-                      alignItems: 'flex-start', 
-                      gap: '10px',
-                      fontSize: '13px',
-                      color: '#64748b',
-                      marginBottom: '8px',
-                      lineHeight: 1.6
-                    }}>
-                      <span style={{ color: '#6366f1', marginTop: '2px' }}>•</span>
-                      {item}
-                    </li>
+
+                {/* Roles within company */}
+                <div style={{ position: 'relative', marginLeft: group.roles.length > 1 ? '8px' : '0' }}>
+                  {/* Timeline line */}
+                  {group.roles.length > 1 && (
+                    <div style={{ 
+                      position: 'absolute', 
+                      left: '4px', 
+                      top: '20px', 
+                      bottom: '20px', 
+                      width: '2px', 
+                      background: 'linear-gradient(180deg, #6366f1 0%, #c7d2fe 100%)',
+                      borderRadius: '2px'
+                    }} />
+                  )}
+                  
+                  {group.roles.map((exp, idx) => (
+                    <div 
+                      key={idx}
+                      style={{ 
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '12px',
+                        paddingLeft: group.roles.length > 1 ? '28px' : '0',
+                        position: 'relative',
+                        marginBottom: idx < group.roles.length - 1 ? '20px' : '0',
+                        paddingBottom: idx < group.roles.length - 1 ? '20px' : '0',
+                        borderBottom: idx < group.roles.length - 1 ? '1px dashed #e2e8f0' : 'none'
+                      }}
+                    >
+                      {/* Timeline dot */}
+                      {group.roles.length > 1 && (
+                        <div style={{ 
+                          position: 'absolute', 
+                          left: '0', 
+                          top: '4px', 
+                          width: '10px', 
+                          height: '10px', 
+                          borderRadius: '50%', 
+                          backgroundColor: idx === 0 ? '#6366f1' : '#c7d2fe',
+                          border: '2px solid white',
+                          boxShadow: '0 0 0 2px ' + (idx === 0 ? '#6366f1' : '#e2e8f0')
+                        }} />
+                      )}
+                      
+                      <div style={{ minWidth: '100px', flexShrink: 0 }}>
+                        <p style={{ fontSize: '12px', color: '#6366f1', fontWeight: 600, marginBottom: '2px' }}>{exp.duration}</p>
+                      </div>
+                      
+                      <div style={{ flex: 1, minWidth: '200px' }}>
+                        <h4 style={{ fontSize: 'clamp(14px, 2.5vw, 15px)', fontWeight: 600, color: '#1e293b', marginBottom: '10px' }}>
+                          {exp.position}
+                        </h4>
+                        
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                          {exp.description.slice(0, 3).map((item, didx) => (
+                            <li key={didx} style={{ 
+                              display: 'flex', 
+                              alignItems: 'flex-start', 
+                              gap: '8px',
+                              fontSize: 'clamp(12px, 2vw, 13px)',
+                              color: '#64748b',
+                              marginBottom: '6px',
+                              lineHeight: 1.6
+                            }}>
+                              <span style={{ color: '#6366f1', marginTop: '2px', flexShrink: 0 }}>•</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
-            </div>
-          ))}
+            ));
+          })()}
         </section>
 
         {/* Key Projects */}
