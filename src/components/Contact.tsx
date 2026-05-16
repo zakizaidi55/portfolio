@@ -2,19 +2,29 @@ import { socialLinks, personalInfo } from '../data/portfolioData';
 
 const Contact = () => {
   return (
-    <section id="contact" style={{ paddingTop: '100px', paddingBottom: '100px', backgroundColor: '#1e293b' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px', textAlign: 'center' }}>
-        <h2 style={{ fontSize: '42px', fontWeight: 700, marginBottom: '24px' }}>
+    <section id="contact" style={{ paddingTop: 'clamp(64px, 10vw, 100px)', paddingBottom: 'clamp(64px, 10vw, 100px)', backgroundColor: '#1e293b' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)', textAlign: 'center' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, marginBottom: '24px' }}>
           Get In Touch
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <p style={{ color: '#94a3b8', fontSize: '18px', maxWidth: '600px', margin: '0 auto 48px', lineHeight: 1.7 }}>
+        <p style={{ color: '#94a3b8', fontSize: 'clamp(15px, 3vw, 18px)', maxWidth: '600px', margin: '0 auto 48px', lineHeight: 1.7, padding: '0 8px' }}>
           I'm currently open to new opportunities. Whether you have a question or just want to say hi, 
           feel free to reach out!
         </p>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '32px', marginBottom: '48px', textAlign: 'left' }}>
+        <div className="contact-grid" style={{ display: 'grid', gap: 'clamp(16px, 4vw, 32px)', marginBottom: '48px', textAlign: 'left' }}>
+          <style>{`
+            .contact-grid {
+              grid-template-columns: 1fr;
+            }
+            @media (min-width: 768px) {
+              .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+              }
+            }
+          `}</style>
           {/* Contact Info */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {[

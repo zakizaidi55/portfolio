@@ -64,7 +64,7 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
       <div 
         style={{ 
           backgroundColor: '#0f172a', 
-          padding: 'clamp(16px, 4vw, 32px)', 
+          padding: 'clamp(12px, 3vw, 32px)', 
           borderRadius: '16px', 
           border: '1px solid #475569' 
         }} 
@@ -76,16 +76,16 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
           flexWrap: 'wrap',
           alignItems: 'center', 
           justifyContent: 'space-between', 
-          gap: '12px', 
-          marginBottom: '24px', 
-          paddingBottom: '16px', 
+          gap: '8px', 
+          marginBottom: '20px', 
+          paddingBottom: '12px', 
           borderBottom: '1px solid #334155' 
         }}>
           <div>
-            <h3 style={{ fontSize: 'clamp(20px, 4vw, 24px)', fontWeight: 700, color: 'white', marginBottom: '4px' }}>
+            <h3 style={{ fontSize: 'clamp(18px, 4vw, 24px)', fontWeight: 700, color: 'white', marginBottom: '4px' }}>
               {groupedExp.company}
             </h3>
-            <span style={{ fontSize: '14px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ fontSize: 'clamp(12px, 2.5vw, 14px)', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <i className="fas fa-map-marker-alt" /> {groupedExp.location}
             </span>
           </div>
@@ -97,9 +97,9 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
           {hasMultipleRoles && (
             <div style={{ 
               position: 'absolute', 
-              left: '7px', 
-              top: '24px', 
-              bottom: '24px', 
+              left: '6px', 
+              top: '20px', 
+              bottom: '20px', 
               width: '2px', 
               background: 'linear-gradient(180deg, #6366f1 0%, #8b5cf6 100%)', 
               borderRadius: '2px' 
@@ -110,10 +110,10 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
             <div 
               key={roleIdx} 
               style={{ 
-                paddingLeft: hasMultipleRoles ? 'clamp(24px, 5vw, 32px)' : '0',
+                paddingLeft: hasMultipleRoles ? 'clamp(20px, 4vw, 32px)' : '0',
                 position: 'relative',
-                marginBottom: roleIdx !== groupedExp.roles.length - 1 ? '24px' : '0',
-                paddingBottom: roleIdx !== groupedExp.roles.length - 1 ? '24px' : '0',
+                marginBottom: roleIdx !== groupedExp.roles.length - 1 ? '20px' : '0',
+                paddingBottom: roleIdx !== groupedExp.roles.length - 1 ? '20px' : '0',
                 borderBottom: roleIdx !== groupedExp.roles.length - 1 ? '1px solid rgba(51,65,85,0.5)' : 'none'
               }}
             >
@@ -123,37 +123,44 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
                   position: 'absolute', 
                   left: '0', 
                   top: '4px', 
-                  width: '16px', 
-                  height: '16px', 
+                  width: '14px', 
+                  height: '14px', 
                   borderRadius: '50%', 
                   background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', 
-                  border: '3px solid #0f172a' 
+                  border: '2px solid #0f172a' 
                 }} />
               )}
               
               {/* Role Header */}
               <div style={{ 
                 display: 'flex', 
-                flexWrap: 'wrap',
-                alignItems: 'flex-start', 
-                justifyContent: 'space-between', 
-                gap: '12px', 
+                flexDirection: 'column',
+                gap: '8px', 
                 marginBottom: '16px' 
               }}>
-                <h4 style={{ fontSize: 'clamp(16px, 3vw, 18px)', fontWeight: 600, color: '#818cf8' }}>
-                  {role.position}
-                </h4>
-                <span style={{ 
-                  background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', 
-                  color: 'white', 
-                  padding: '8px 16px', 
-                  borderRadius: '50px', 
-                  fontSize: 'clamp(12px, 2vw, 14px)', 
-                  fontWeight: 600,
-                  whiteSpace: 'nowrap'
+                <div style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px'
                 }}>
-                  {role.duration}
-                </span>
+                  <h4 style={{ fontSize: 'clamp(16px, 3vw, 18px)', fontWeight: 600, color: '#818cf8', flex: '1 1 auto', minWidth: '150px' }}>
+                    {role.position}
+                  </h4>
+                  <span style={{ 
+                    background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', 
+                    color: 'white', 
+                    padding: '6px 12px', 
+                    borderRadius: '50px', 
+                    fontSize: 'clamp(11px, 2vw, 13px)', 
+                    fontWeight: 600,
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0
+                  }}>
+                    {role.duration}
+                  </span>
+                </div>
               </div>
               
               {/* Description */}
@@ -161,11 +168,12 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
                 {role.description.map((item, idx) => (
                   <li key={idx} style={{ 
                     position: 'relative', 
-                    paddingLeft: '20px', 
-                    marginBottom: '10px', 
+                    paddingLeft: '18px', 
+                    marginBottom: '8px', 
                     color: '#94a3b8', 
-                    fontSize: 'clamp(14px, 2.5vw, 15px)', 
-                    lineHeight: '1.7' 
+                    fontSize: 'clamp(13px, 2.5vw, 15px)', 
+                    lineHeight: '1.6',
+                    wordBreak: 'break-word'
                   }}>
                     <span style={{ position: 'absolute', left: 0, color: '#6366f1' }}>▹</span>
                     {item}
@@ -174,14 +182,14 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
               </ul>
               
               {/* Technologies */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {role.technologies.map((tech, idx) => (
                   <span key={idx} style={{ 
                     backgroundColor: 'rgba(99,102,241,0.15)', 
                     color: '#818cf8', 
-                    padding: '6px 14px', 
+                    padding: '4px 10px', 
                     borderRadius: '50px', 
-                    fontSize: 'clamp(12px, 2vw, 14px)', 
+                    fontSize: 'clamp(11px, 2vw, 13px)', 
                     fontWeight: 500 
                   }}>
                     {tech}
@@ -198,14 +206,11 @@ const CompanyCard = ({ groupedExp }: CompanyCardProps) => {
 
 const Experience = () => {
   const groupedExperiences = groupExperiencesByCompany(experiences);
-  
-  // Debug: Check grouping is working
-  console.log('Grouped experiences:', groupedExperiences.map(g => ({ company: g.company, rolesCount: g.roles.length })));
 
   return (
-    <section id="experience" style={{ paddingTop: 'clamp(64px, 10vw, 100px)', paddingBottom: 'clamp(64px, 10vw, 100px)', backgroundColor: '#1e293b' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }}>
-        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(40px, 8vw, 60px)' }}>
+    <section id="experience" style={{ paddingTop: 'clamp(48px, 8vw, 100px)', paddingBottom: 'clamp(48px, 8vw, 100px)', backgroundColor: '#1e293b' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(12px, 3vw, 32px)', paddingRight: 'clamp(12px, 3vw, 32px)' }}>
+        <h2 style={{ fontSize: 'clamp(24px, 5vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(32px, 6vw, 60px)' }}>
           Work Experience
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>

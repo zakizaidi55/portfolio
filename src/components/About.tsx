@@ -215,7 +215,17 @@ const About = () => {
         </div>
         
         {/* Stats grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '20px' }}>
+        <div className="stats-grid" style={{ display: 'grid', gap: 'clamp(12px, 3vw, 20px)' }}>
+          <style>{`
+            .stats-grid {
+              grid-template-columns: repeat(2, 1fr);
+            }
+            @media (min-width: 768px) {
+              .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+              }
+            }
+          `}</style>
           {stats.map((stat, index) => (
             <StatCard key={index} number={stat.number} label={stat.label} suffix={stat.suffix} />
           ))}
