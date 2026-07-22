@@ -124,7 +124,7 @@ const ExecMode = () => {
                 maintainable code.
               </p>
               <p style={{ color: '#64748b', fontSize: '14px', lineHeight: 1.7, marginBottom: '20px' }}>
-                Currently at Kyndryl as a Senior Associate, I lead the design and development of enterprise-scale
+                Currently at Kyndryl as a Software Development Engineer 2, I lead the design and development of enterprise-scale
                 backend systems. I work on real-time platforms with a strong focus on
                 performance, reliability, and clean architecture. Hands-on by nature, I contribute across system
                 design and backend engineering, building systems that developers actually enjoy working with.

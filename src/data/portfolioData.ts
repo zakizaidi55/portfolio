@@ -69,17 +69,17 @@ export const stats = [
 export const experiences: Experience[] = [
   {
     company: 'Kyndryl',
-    position: 'Senior Associate-II, SDE',
+    position: 'Software Development Engineer 2',
     location: 'Bangalore, Karnataka',
     duration: 'Nov 2024 - Present',
     description: [
-      'Built and enhanced enterprise internal admin dashboard modules for system monitoring, user management, and RBAC configuration',
-      'Designed and developed scalable RESTful APIs using Node.js and Express for policy management, user onboarding, and access control',
-      'Implemented fine-grained RBAC authorization system with dynamic role-permission mapping',
-      'Implemented JWT-based authentication and OTP login workflows, strengthening API security',
-      'Implemented Redis-based session caching to reduce database load and improve API response latency by ~30%',
-      'Improved dashboard performance using lazy loading, reducing initial page load time by 20-25%',
-      'Developed backend features within a microservices architecture',
+      'Built and enhanced enterprise internal admin dashboard modules for system monitoring, user management, and RBAC configuration used by 15+ internal operators and platform administrators',
+      'Designed and developed RESTful APIs using Node.js and Express powering 6+ internal admin modules including policy management, user onboarding, and access control',
+      'Designed and implemented a fine-grained RBAC access control system with role-permission mapping supporting 5+ roles and 15+ permissions to enforce secure API authorization across internal admin services',
+      'Integrated JWT-based authentication and OTP login workflows, strengthening security across internal admin services',
+      'Implemented Redis-based caching for authentication sessions, reducing database lookups and improving API response latency by ~30%',
+      'Improved dashboard performance using lazy loading and optimized API queries, reducing initial page load time by 20-25%',
+      'Developed backend features within a microservices architecture, enabling modular service development and scalable system design',
     ],
     technologies: ['Node.js', 'Express', 'Redis', 'JWT', 'Microservices'],
   },
@@ -114,6 +114,21 @@ export const experiences: Experience[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    title: 'AI Mock Interview Platform',
+    description:
+      'A full-stack AI-powered mock interview platform that conducts live, voice-based technical interviews personalized to a candidate\'s GitHub profile. Integrates the OpenAI Realtime API with WebRTC for low-latency conversations, a WebSocket pipeline to capture and persist real-time transcripts, and Llama 3.3 70B via Groq to generate structured scores and feedback. Built as a Turborepo monorepo with a PostgreSQL + Prisma backend.',
+    technologies: ['React', 'Node.js', 'Express', 'OpenAI Realtime API', 'WebRTC', 'WebSocket', 'Groq', 'PostgreSQL', 'Prisma', 'Turborepo', 'TypeScript'],
+    features: [
+      'GitHub-personalized interview questions',
+      'Real-time voice conversation via WebRTC',
+      'Live WebSocket transcript capture & persistence',
+      'Automated LLM-based scoring & feedback',
+    ],
+    githubUrl: 'https://github.com/zakizaidi55/mercor-interview',
+    liveUrl: 'https://github.com/zakizaidi55/mercor-interview',
+    icon: 'robot',
+  },
   {
     title: 'StudyNotion - Ed-Tech Platform',
     description:
