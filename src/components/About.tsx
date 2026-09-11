@@ -48,8 +48,8 @@ const TerminalProfile = () => {
     role: personalInfo.title,
     location: personalInfo.location.split(',')[0],
     experience: 4,
-    stack: ["TypeScript", "React", "Node.js", "Redis", "AWS"],
-    focus: ["Backend", "Full-Stack", "System Design"],
+    stack: ["TypeScript", "React", "Node.js", "Redis", "AWS", "OpenAI"],
+    focus: ["Backend", "Full-Stack", "System Design", "AI/LLM Integration"],
     status: "ready_to_build"
   };
 

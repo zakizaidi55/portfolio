@@ -25,7 +25,10 @@ const Hero = () => {
           <h2 className="text-xl md:text-2xl font-semibold text-[#10b981] mb-6 min-h-[2.5rem] animate-fade-in-delay-2">
             <span className="border-r-[3px] border-[#10b981] animate-blink">{displayText}</span>
           </h2>
-          <p className="text-lg text-[#94a3b8] mb-8 leading-relaxed animate-fade-in-delay-3">
+          <p
+            style={{ lineHeight: 1.8 }}
+            className="text-lg text-[#94a3b8] mb-10 animate-fade-in-delay-3"
+          >
             {personalInfo.summary}
           </p>
 

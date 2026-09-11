@@ -47,7 +47,7 @@ export const socialLinks = {
 export const personalInfo = {
   name: 'Zaki Zaidi',
   title: 'Software Engineer',
-  summary: `Software Engineer with 4 years of experience building scalable full-stack applications and backend services using Node.js, React, TypeScript, and microservices architecture.`,
+  summary: `Software Engineer with 4+ years of experience building scalable full-stack applications and backend services using Node.js, React, TypeScript, and microservices architecture, with hands-on experience integrating AI/LLM APIs (OpenAI, Groq) into production applications.`,
   location: 'Bangalore, Karnataka, India',
 };
 
@@ -56,6 +56,7 @@ export const typewriterTexts = [
   'Full-Stack Developer',
   'React Specialist',
   'Node.js Expert',
+  'AI Integration Engineer',
   'Problem Solver',
 ];
 
@@ -222,9 +223,20 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    name: 'AI & Generative AI',
+    icon: 'fa-microchip',
+    skills: [
+      { name: 'OpenAI Realtime API', icon: 'fas fa-robot' },
+      { name: 'OpenAI APIs', icon: 'fas fa-robot' },
+      { name: 'Groq API', icon: 'fas fa-bolt' },
+      { name: 'LLM Integration', icon: 'fas fa-brain' },
+      { name: 'AI Application Development', icon: 'fas fa-microchip' },
+      { name: 'AI-Assisted Development', icon: 'fas fa-magic' },
+    ],
+  },
+  {
     name: 'Core Competencies',
     icon: 'fa-brain',
-    fullWidth: true,
     skills: [
       { name: 'REST API Design', icon: 'fas fa-project-diagram' },
       { name: 'Authentication & Authorization', icon: 'fas fa-lock' },
