@@ -69,25 +69,27 @@ const Projects = () => {
                     >
                       <i className="fab fa-github" />
                     </a>
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{
-                        width: '50px',
-                        height: '50px',
-                        borderRadius: '50%',
-                        backgroundColor: '#6366f1',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'white',
-                        fontSize: '20px'
-                      }}
-                      className="hover:bg-[#4f46e5] hover:scale-110 transition-all"
-                    >
-                      <i className="fas fa-external-link-alt" />
-                    </a>
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          width: '50px',
+                          height: '50px',
+                          borderRadius: '50%',
+                          backgroundColor: '#6366f1',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'white',
+                          fontSize: '20px'
+                        }}
+                        className="hover:bg-[#4f46e5] hover:scale-110 transition-all"
+                      >
+                        <i className="fas fa-external-link-alt" />
+                      </a>
+                    )}
                   </div>
                 </div>
 

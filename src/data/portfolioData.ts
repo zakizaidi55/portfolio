@@ -116,6 +116,21 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: 'RCA Agent',
+    description:
+      'Built an agentic Root Cause Analysis (RCA) application using LangChain, LangGraph, and PostgreSQL with pgvector to power semantic retrieval over historical incident reports and runbooks. The system supports context-aware investigation workflows that query logs, retrieve similar past incidents, and generate grounded operational insights while keeping database access read-only and bounded for safety.',
+    technologies: ['LangChain', 'LangGraph', 'PostgreSQL', 'pgvector', 'Python', 'RAG', 'SQL', 'Agentic Workflows'],
+    features: [
+      'Semantic retrieval over incident reports and runbooks',
+      'Tool-calling investigation workflow for log analysis',
+      'Read-only SQL validation and bounded execution',
+      'Context-aware RCA support for past incident matching',
+    ],
+    githubUrl: 'https://github.com/zakizaidi55/RCA-Agent/tree/main',
+    liveUrl: '',
+    icon: 'brain',
+  },
+  {
     title: 'AI Mock Interview Platform',
     description:
       'A full-stack AI-powered mock interview platform that conducts live, voice-based technical interviews personalized to a candidate\'s GitHub profile. Integrates the OpenAI Realtime API with WebRTC for low-latency conversations, a WebSocket pipeline to capture and persist real-time transcripts, and Llama 3.3 70B via Groq to generate structured scores and feedback. Built as a Turborepo monorepo with a PostgreSQL + Prisma backend.',
