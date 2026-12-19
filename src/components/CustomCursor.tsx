@@ -1,55 +1,61 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const CustomCursor = () => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isVisible, setIsVisible] = useState(false);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      setIsVisible(true);
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cursor = cursorRef.current;
+
+    if (!finePointer.matches || reducedMotion.matches || !cursor) return;
+
+    document.documentElement.classList.add('has-custom-cursor');
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+
+      cursor.style.setProperty('--cursor-x', `${event.clientX}px`);
+      cursor.style.setProperty('--cursor-y', `${event.clientY}px`);
+      cursor.classList.add('is-visible');
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
+    const handlePointerOver = (event: PointerEvent) => {
+      const target = event.target;
+      const isInteractive = target instanceof Element && Boolean(
+        target.closest('a, button, input, textarea, select, summary, [role="button"], [data-cursor-hover]'),
+      );
+
+      cursor.classList.toggle('is-hovering', isInteractive);
     };
 
-    const handleMouseEnter = () => {
-      setIsVisible(true);
-    };
+    const handlePointerDown = () => cursor.classList.add('is-pressed');
+    const handlePointerUp = () => cursor.classList.remove('is-pressed');
+    const handlePointerLeave = () => cursor.classList.remove('is-visible', 'is-hovering', 'is-pressed');
 
-    document.addEventListener('mousemove', handleMouseMove);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerover', handlePointerOver, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', handlePointerUp, { passive: true });
+    window.addEventListener('pointerleave', handlePointerLeave);
+    window.addEventListener('blur', handlePointerLeave);
 
     return () => {
-      document.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
+      document.documentElement.classList.remove('has-custom-cursor');
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerover', handlePointerOver);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointerleave', handlePointerLeave);
+      window.removeEventListener('blur', handlePointerLeave);
     };
   }, []);
 
-  if (!isVisible) return null;
-
   return (
-    <>
-      {/* Background highlight glow */}
-      <div
-        style={{
-          position: 'fixed',
-          left: position.x,
-          top: position.y,
-          width: '400px',
-          height: '400px',
-          pointerEvents: 'none',
-          zIndex: 9998,
-          transform: 'translate(-50%, -50%)',
-          background: 'radial-gradient(circle at center, rgba(16, 185, 129, 0.08) 0%, rgba(99, 102, 241, 0.04) 30%, transparent 70%)',
-          transition: 'left 0.15s ease-out, top 0.15s ease-out',
-          filter: 'blur(2px)',
-        }}
-      />
-    </>
+    <div className="custom-cursor" ref={cursorRef} aria-hidden="true">
+      <span className="custom-cursor__halo" />
+      <span className="custom-cursor__dot" />
+    </div>
   );
 };
 
