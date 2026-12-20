@@ -96,6 +96,36 @@ body {
 .animate-blink { animation: blink 0.7s infinite; }
 .animate-bg-pulse { animation: bgPulse 8s ease-in-out infinite; }
 
+.exec-mode { min-width: 0; overflow-x: clip; }
+.exec-profile-layout { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: start; gap: 24px; }
+.exec-profile-heading { display: contents; }
+.exec-profile-heading img { grid-column: 1; grid-row: 1 / span 2; }
+.exec-profile-heading > div { grid-column: 2; grid-row: 1; min-width: 0; }
+.exec-profile-copy { grid-column: 2; grid-row: 2; min-width: 0; overflow-wrap: anywhere; }
+.exec-profile-copy p { overflow-wrap: anywhere; }
+.exec-profile-links { flex-wrap: wrap; min-width: 0; }
+.exec-profile-links a { min-width: 0; overflow-wrap: anywhere; }
+.exec-header-inner { gap: 20px; }
+.exec-nav { display: flex; justify-content: flex-end; gap: clamp(12px, 3.5vw, 32px); }
+.exec-nav a { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .exec-header { padding: 12px 0 !important; }
+  .exec-header-inner { flex-direction: column; align-items: stretch !important; gap: 10px; }
+  .exec-nav { justify-content: space-between; gap: 8px; }
+  .exec-nav a { font-size: 13px !important; }
+  .exec-main { padding-top: 20px !important; }
+  .exec-profile-layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .exec-profile-heading { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .exec-profile-heading img { flex: 0 0 72px; grid-column: auto; grid-row: auto; width: 72px !important; height: 72px !important; }
+  .exec-profile-heading > div { min-width: 0; grid-column: auto; grid-row: auto; }
+  .exec-profile-heading h1 { font-size: clamp(21px, 6vw, 28px) !important; overflow-wrap: anywhere; }
+  .exec-profile-heading p { margin-bottom: 0 !important; font-size: 14px !important; }
+  .exec-profile-copy { grid-column: auto; grid-row: auto; }
+  .exec-profile-copy p { font-size: 14px !important; line-height: 1.7 !important; }
+  .exec-profile-links { gap: 12px !important; }
+}
+
 .gradient-text {
   background: linear-gradient(135deg, #6366f1 0%, #a78bfa 100%);
   -webkit-background-clip: text;

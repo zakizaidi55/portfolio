@@ -51,14 +51,14 @@ const ExecMode = () => {
   ];
 
   return (
-    <div style={{ 
+    <div className="exec-mode" style={{
       minHeight: '100vh', 
       backgroundColor: '#f8fafc',
       color: '#1e293b',
       paddingBottom: '60px'
     }}>
       {/* Header */}
-      <header style={{
+      <header className="exec-header" style={{
         backgroundColor: 'white',
         borderBottom: '3px solid #6366f1',
         padding: '16px 0',
@@ -66,9 +66,9 @@ const ExecMode = () => {
         top: 0,
         zIndex: 100
       }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="exec-header-inner" style={{ maxWidth: '900px', margin: '0 auto', padding: '0 clamp(16px, 4vw, 24px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontWeight: 600, color: '#1e293b', fontSize: '14px' }}>zaki.dev</span>
-          <nav style={{ display: 'flex', gap: '32px' }}>
+          <nav className="exec-nav">
             {['About', 'Skills', 'Projects', 'Contact'].map(item => (
               <a 
                 key={item}
@@ -83,37 +83,41 @@ const ExecMode = () => {
         </div>
       </header>
 
-      <main style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
+      <main className="exec-main" style={{ maxWidth: '900px', margin: '0 auto', padding: 'clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px)' }}>
         {/* Profile Section */}
         <section 
           id="exec-about"
+          className="exec-profile"
           style={{ 
             backgroundColor: 'white', 
             borderRadius: '16px', 
-            padding: '32px',
+            padding: 'clamp(18px, 5vw, 32px)',
             marginBottom: '24px',
             border: '1px solid #e2e8f0'
           }}
         >
-          <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-            <img 
-              src={profileImg} 
-              alt={personalInfo.name}
-              style={{ 
-                width: '80px', 
-                height: '80px', 
-                borderRadius: '12px',
-                objectFit: 'cover'
-              }} 
-            />
-            <div style={{ flex: 1 }}>
-              <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#1e293b', marginBottom: '4px' }}>
-                {personalInfo.name}
-              </h1>
-              <p style={{ color: '#64748b', fontSize: '16px', marginBottom: '16px' }}>
-                {personalInfo.title}
-              </p>
-              
+          <div className="exec-profile-layout">
+            <div className="exec-profile-heading">
+              <img
+                src={profileImg}
+                alt={personalInfo.name}
+                style={{
+                  width: '80px',
+                  height: '80px',
+                  borderRadius: '12px',
+                  objectFit: 'cover'
+                }}
+              />
+              <div>
+                <h1 style={{ fontSize: '28px', fontWeight: 700, color: '#1e293b', marginBottom: '4px' }}>
+                  {personalInfo.name}
+                </h1>
+                <p style={{ color: '#64748b', fontSize: '16px', marginBottom: '16px' }}>
+                  {personalInfo.title}
+                </p>
+              </div>
+            </div>
+            <div className="exec-profile-copy">
               <h3 style={{ fontSize: '14px', fontWeight: 600, color: '#1e293b', marginBottom: '12px' }}>
                 About Me
               </h3>
@@ -130,7 +134,7 @@ const ExecMode = () => {
                 design and backend engineering, building systems that developers actually enjoy working with.
               </p>
               
-              <div style={{ display: 'flex', gap: '16px' }}>
+              <div className="exec-profile-links" style={{ display: 'flex', gap: '16px' }}>
                 <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b', textDecoration: 'none', fontSize: '14px' }}>
                   <i className="fab fa-linkedin" style={{ color: '#6366f1' }} /> LinkedIn
                 </a>
