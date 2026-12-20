@@ -1,4 +1,4 @@
-import profileImg from '../assets/zaki.png';
+import profileImg from '../assets/Screenshot 2026-10-06 at 1.19.33 AM.png';
 import { 
   personalInfo, 
   socialLinks, 

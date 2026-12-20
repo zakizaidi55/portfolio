@@ -1,6 +1,6 @@
 import { useTypewriter } from '../hooks';
 import { socialLinks, personalInfo, typewriterTexts } from '../data/portfolioData';
-import profileImage from '../assets/zaki.png';
+import profileImage from '../assets/Screenshot 2026-10-06 at 1.19.33 AM.png';
 
 const Hero = () => {
   const displayText = useTypewriter(typewriterTexts);
