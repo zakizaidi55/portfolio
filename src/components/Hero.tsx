@@ -14,7 +14,7 @@ const Hero = () => {
         <div className="absolute w-full h-full bg-[radial-gradient(circle_at_20%_80%,rgba(99,102,241,0.15)_0%,transparent_50%),radial-gradient(circle_at_80%_20%,rgba(139,92,246,0.15)_0%,transparent_50%),radial-gradient(circle_at_40%_40%,rgba(16,185,129,0.1)_0%,transparent_50%)]" />
       </div>
 
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }} className="relative z-10">
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }} className="relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
         {/* Content */}
         <div className="flex-1 max-w-[600px] text-center lg:text-left">
@@ -113,7 +113,7 @@ const Hero = () => {
 
         {/* Avatar */}
         <div className="flex-1 flex justify-center items-center animate-scale-in">
-          <div className="relative w-[280px] h-[280px] md:w-[340px] md:h-[340px] lg:w-[400px] lg:h-[400px]">
+          <div className="hero-avatar relative w-[280px] h-[280px] md:w-[340px] md:h-[340px] lg:w-[400px] lg:h-[400px]">
             <div className="absolute inset-0 rounded-full gradient-primary animate-rotate" />
             <div className="absolute inset-1 rounded-full bg-[#0f172a]" />
             <div className="absolute inset-3 rounded-full overflow-hidden shadow-[0_20px_60px_rgba(99,102,241,0.3)]">

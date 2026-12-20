@@ -3,14 +3,14 @@ import { skillCategories } from '../data/portfolioData';
 
 const Skills = () => {
   return (
-    <section id="skills" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
-        <h2 style={{ fontSize: '42px', fontWeight: 700, textAlign: 'center', marginBottom: '60px' }}>
+    <section id="skills" style={{ paddingTop: 'clamp(56px, 9vw, 100px)', paddingBottom: 'clamp(56px, 9vw, 100px)' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(32px, 8vw, 60px)' }}>
           Technical Skills
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
+        <div className="skills-grid-mobile">
           {skillCategories.map((category, index) => {
             const { setRef, isVisible } = useScrollAnimation(0.1);
             return (

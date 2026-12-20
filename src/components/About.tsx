@@ -54,7 +54,7 @@ const TerminalProfile = () => {
   };
 
   return (
-    <div style={{
+    <div className="terminal-profile" style={{
       backgroundColor: '#0a0f0d',
       borderRadius: '12px',
       overflow: 'hidden',
@@ -84,7 +84,7 @@ const TerminalProfile = () => {
       </div>
       
       {/* Terminal Content */}
-      <div style={{ padding: '20px', fontFamily: 'monospace', fontSize: '14px', lineHeight: 1.8 }}>
+      <div className="terminal-content" style={{ padding: '20px', fontFamily: 'monospace', fontSize: '14px', lineHeight: 1.8 }}>
         <div style={{ color: '#6366f1', marginBottom: '16px' }}>
           <span style={{ color: '#6366f1' }}>zaki@dev</span>
           <span style={{ color: '#64748b' }}>:</span>
@@ -174,21 +174,21 @@ const TerminalProfile = () => {
 
 const About = () => {
   return (
-    <section id="about" style={{ paddingTop: '120px', paddingBottom: '80px' }} className="relative">
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
-        <h2 style={{ fontSize: '42px', fontWeight: 700, textAlign: 'center', marginBottom: '60px' }}>
+    <section id="about" style={{ paddingTop: 'clamp(72px, 12vw, 120px)', paddingBottom: 'clamp(48px, 9vw, 80px)' }} className="relative">
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(32px, 8vw, 60px)' }}>
           About Me
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px', alignItems: 'start', marginBottom: '48px' }}>
+        <div className="about-layout">
           {/* Left side - About text */}
           <div>
-            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: 'clamp(15px, 4vw, 18px)', lineHeight: '1.8' }}>
               I'm a <strong style={{ color: '#818cf8' }}>Software Engineer</strong> who loves building things that actually 
               last.
             </p>
-            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: 'clamp(15px, 4vw, 18px)', lineHeight: '1.8' }}>
               Over the years, I've worked across <strong style={{ color: '#818cf8' }}>EdTech</strong>, <strong style={{ color: '#818cf8' }}>SaaS</strong>, and <strong style={{ color: '#818cf8' }}>Enterprise 
               products</strong>, helping turn messy, complex ideas into clean, 
               scalable systems. I focus on building strong foundations — 
@@ -196,14 +196,14 @@ const About = () => {
               features that solve real problems instead of just sounding 
               impressive.
             </p>
-            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+            <p style={{ marginBottom: '24px', color: '#94a3b8', fontSize: 'clamp(15px, 4vw, 18px)', lineHeight: '1.8' }}>
               I care deeply about <strong style={{ color: 'white' }}>structure, security, and simplicity</strong>. Good 
               architecture, to me, means the system still makes sense a year 
               later — and the team enjoys working on it. I've helped 
               modernize old systems, guided teams through change, and built 
               platforms that grow without breaking.
             </p>
-            <p style={{ color: '#94a3b8', fontSize: '18px', lineHeight: '1.9' }}>
+            <p style={{ color: '#94a3b8', fontSize: 'clamp(15px, 4vw, 18px)', lineHeight: '1.8' }}>
               I'm not some mythical tech genius. I'm just someone who 
               understands how things fit together — and once I see the vision, 
               I can build almost anything around it.

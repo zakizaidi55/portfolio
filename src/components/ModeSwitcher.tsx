@@ -5,23 +5,7 @@ interface ModeSwitcherProps {
 
 const ModeSwitcher = ({ mode, onModeChange }: ModeSwitcherProps) => {
   return (
-    <div
-      style={{
-        position: 'fixed',
-        left: '20px',
-        top: '50%',
-        transform: 'translateY(-50%)',
-        zIndex: 1000,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '8px',
-        padding: '8px',
-        backgroundColor: 'rgba(15, 23, 42, 0.95)',
-        borderRadius: '12px',
-        border: '1px solid #475569',
-        backdropFilter: 'blur(10px)',
-      }}
-    >
+    <div className="mode-switcher">
       <button
         onClick={() => onModeChange('dev')}
         style={{

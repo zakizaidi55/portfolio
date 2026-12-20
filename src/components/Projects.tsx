@@ -3,14 +3,14 @@ import { projects } from '../data/portfolioData';
 
 const Projects = () => {
   return (
-    <section id="projects" style={{ paddingTop: '100px', paddingBottom: '100px', backgroundColor: '#1e293b' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
-        <h2 style={{ fontSize: '42px', fontWeight: 700, textAlign: 'center', marginBottom: '60px' }}>
+    <section id="projects" style={{ paddingTop: 'clamp(56px, 9vw, 100px)', paddingBottom: 'clamp(56px, 9vw, 100px)', backgroundColor: '#1e293b' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(32px, 8vw, 60px)' }}>
           Featured Projects
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
+        <div className="projects-grid-mobile">
           {projects.map((project, index) => {
             const { setRef, isVisible } = useScrollAnimation(0.1);
             return (
@@ -28,7 +28,7 @@ const Projects = () => {
                 }`}
               >
                 {/* Project Header with gradient */}
-                <div style={{ 
+                <div className="project-art-mobile" style={{ 
                   height: '180px', 
                   background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
                   display: 'flex',
@@ -49,7 +49,7 @@ const Projects = () => {
                     gap: '16px',
                     opacity: 0,
                     transition: 'opacity 0.3s'
-                  }} className="group-hover:!opacity-100">
+                  }} className="project-overlay-mobile group-hover:!opacity-100">
                     <a
                       href={project.githubUrl}
                       target="_blank"

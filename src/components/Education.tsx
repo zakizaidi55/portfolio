@@ -3,14 +3,14 @@ import { education } from '../data/portfolioData';
 
 const Education = () => {
   return (
-    <section id="education" style={{ paddingTop: '100px', paddingBottom: '100px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: '32px', paddingRight: '32px' }}>
-        <h2 style={{ fontSize: '42px', fontWeight: 700, textAlign: 'center', marginBottom: '60px' }}>
+    <section id="education" style={{ paddingTop: 'clamp(56px, 9vw, 100px)', paddingBottom: 'clamp(56px, 9vw, 100px)' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', paddingLeft: 'clamp(16px, 4vw, 32px)', paddingRight: 'clamp(16px, 4vw, 32px)' }}>
+        <h2 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: 700, textAlign: 'center', marginBottom: 'clamp(32px, 8vw, 60px)' }}>
           Education
           <span style={{ display: 'block', width: '60px', height: '4px', background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', margin: '16px auto 0', borderRadius: '2px' }}></span>
         </h2>
         
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px', maxWidth: '950px', margin: '0 auto' }}>
+        <div className="education-grid-mobile" style={{ maxWidth: '950px', margin: '0 auto' }}>
           {education.map((edu, index) => {
             const { setRef, isVisible } = useScrollAnimation(0.1);
             const iconClass = index === 0 ? 'fa-graduation-cap' : 'fa-user-graduate';
